@@ -1,12 +1,21 @@
-import { fields, seedRecords } from '../domain/records'
+import { fields } from '../domain/records'
 import { controls } from '../domain/controls'
 import { readState, writeState } from './storage'
 import { evaluate } from '../domain/analysis'
 import { validateFields } from './validation'
+import { buildSeedReviewState } from '../domain/review/scenario'
+import { buildSeedWorkspace } from '../domain/review/seed'
+import { correctEventTime, recomputeAll, registerStopEvent } from '../domain/review/engine'
+import type { EventDraft, ActionResult, ReviewState } from '../domain/review/types'
 import type { Item, Parameters, Role, Snapshot, State } from './types'
 
 export function createWorkspace() {
-  let current: State = readState() ?? { items: structuredClone(seedRecords), runs: [], handoffs: [], role: 'operator' }
+  const stored = readState()
+  let current: State = stored ?? buildSeedWorkspace()
+  // 旧版浏览器存储没有复核切片时，装载本次「换光阑·星团样张」交接案例；
+  // 已有 review（例如评测脚本预置）则原样保留，绝不覆盖。
+  if (!current.review) current = { ...current, review: buildSeedReviewState() }
+  if (!stored) writeState(current)
   const observers = new Set<() => void>()
 
   function commit(next: State) {
@@ -16,6 +25,14 @@ export function createWorkspace() {
       for (const refresh of observers) refresh()
     }
     return error
+  }
+
+  function reviewResult(result: ActionResult): { error: string; outcome: ActionResult['outcome']; affectedIds: string[] } {
+    if (result.error) return { error: result.error, outcome: result.outcome, affectedIds: [] }
+    const error = commit({ ...current, review: result.state })
+    return error
+      ? { error, outcome: result.outcome, affectedIds: result.affectedIds }
+      : { error: '', outcome: result.outcome, affectedIds: result.affectedIds }
   }
 
   return {
@@ -65,6 +82,22 @@ export function createWorkspace() {
       if (current.handoffs.some(handoff => handoff.runId === runId)) return '这份记录已签发。'
       const handoffs = [{ runId, at: new Date().toISOString(), note: note.trim() }, ...current.handoffs]
       return commit({ ...current, handoffs })
+    },
+    // —— 星团样张换光阑复核 ——
+    review(): ReviewState | undefined { return current.review },
+    reviewRegisterEvent(draft: EventDraft) {
+      if (current.role === 'reader') return { error: '访客仅可查看复核资料。', outcome: 'denied' as const, affectedIds: [] }
+      return reviewResult(registerStopEvent(current.review!, draft, new Date().toISOString()))
+    },
+    reviewCorrectTime(eventKey: string, replacedAt: string, source: string) {
+      if (current.role === 'reader') return { error: '访客仅可查看复核资料。', outcome: 'denied' as const, affectedIds: [] }
+      if (!replacedAt) return { error: '请填写手记中的换件完成时刻。', outcome: 'error' as const, affectedIds: [] }
+      return reviewResult(correctEventTime(current.review!, eventKey, replacedAt, source, new Date().toISOString()))
+    },
+    reviewRecomputeAll() {
+      if (current.role === 'reader') return '访客仅可查看复核资料。'
+      const error = commit({ ...current, review: recomputeAll(current.review!, new Date().toISOString()) })
+      return error
     },
   }
 }

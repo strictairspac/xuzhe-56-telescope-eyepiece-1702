@@ -5,6 +5,7 @@ import { meta, rowTime } from '../core/workspace'
 import { useWorkspace, workspace } from '../store'
 import ResultPanel from '../components/ResultPanel.vue'
 import SectionHead from '../components/SectionHead.vue'
+import ReviewPanel from '../components/ReviewPanel.vue'
 
 const app = useWorkspace()
 const selected = ref('')
@@ -21,8 +22,9 @@ function choose(id: string) {
 
 <template>
   <main>
-    <SectionHead :title="meta.modules[3]" hint="检查输入快照和演算结论，签发并导出交接凭证。" />
-    <div v-if="run" class="work-grid">
+    <SectionHead :title="meta.modules[3]" hint="检查输入快照和演算结论，签发并导出交接凭证；下方复核同晚换光阑的星团样张凭证。" />
+    <ReviewPanel />
+    <div v-if="run" class="work-grid handoff-grid">
       <div class="result-stack">
         <section class="panel"><h2>演算历史</h2><div class="run-list">
           <button v-for="row in app.state.runs" :key="row.id" class="run-choice" :aria-pressed="run.id === row.id" @click="choose(row.id)">

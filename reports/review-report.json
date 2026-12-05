@@ -1,0 +1,235 @@
+{
+  "caseId": "XZ-56-PANO-STOP-20261205",
+  "title": "星团全景样张·同一目镜换光阑复核",
+  "generatedAt": "2026-12-05T23:23:42.370Z",
+  "stationTimeZone": "Asia/Shanghai",
+  "scope": "按每张凭证当时的主镜组合与目标门槛复核星团全景样张；原签字结论原样保留，复核结论为追加层。",
+  "method": "有效焦距 = 主镜焦距 × 增倍系数；倍率 = 有效焦距 ÷ 目镜焦距；出瞳 = 口径 ÷ 倍率；已量光阑时真视场 = 2·atan(光阑直径 ÷ (2·有效焦距))。真视场、出瞳、倍率、眼距全部达标方为可用。",
+  "immediateDecision": {
+    "collectNow": [
+      {
+        "code": "PZ-20261203-C",
+        "title": "昴团普查·前一夜样片（丙）",
+        "reason": "旧圈 1.821° 与新圈 1.719° 均不小于目标 1.45°，换前换后都装得下；37.5× · 出瞳 3.20 mm · 真视场 1.821°（光阑 φ28.6）"
+      },
+      {
+        "code": "PZ-20261205-A",
+        "title": "昴星团外缘·全景草图（甲）",
+        "reason": "旧圈 1.821° 与新圈 1.719° 均不小于目标 1.60°，换前换后都装得下；37.5× · 出瞳 3.20 mm · 真视场 1.821°（光阑 φ28.6）"
+      }
+    ],
+    "holdForNotebook": [
+      {
+        "code": "PZ-20261205-B",
+        "title": "双团同框·全景草图（乙）",
+        "rescueCheck": "拿手记里的换件完成钟点，与乙图凭证 PZ-20261205-B 的观测时刻 2026-12-05 22:50 比较：换件时刻晚于 22:50（夹具手记为 12-06 00:20）→ 乙图绘制时旧圈 φ28.6 在任，真视场 1.821° ≥ 目标 1.78°，乙图可救下；换件时刻早于 22:50（如 21:40）→ 乙图用新圈 φ27.0，真视场 1.719° < 1.78°，目标出画，不能收；若手记仍无钟点，乙图维持待查，不得用维修单口径推定。"
+      }
+    ],
+    "rescuedAfterCorrection": [],
+    "rejected": []
+  },
+  "notebookCheck": {
+    "title": "值班手记（明早只来得及查这一份）",
+    "targetEntry": "2026-12-06 00:20 条：「星野 24 光阑圈更换完毕，新圈 φ27.0，旧圈 φ28.6 入备件袋」",
+    "decisionRule": "拿手记里的换件完成钟点，与乙图凭证 PZ-20261205-B 的观测时刻 2026-12-05 22:50 比较：换件时刻晚于 22:50（夹具手记为 12-06 00:20）→ 乙图绘制时旧圈 φ28.6 在任，真视场 1.821° ≥ 目标 1.78°，乙图可救下；换件时刻早于 22:50（如 21:40）→ 乙图用新圈 φ27.0，真视场 1.719° < 1.78°，目标出画，不能收；若手记仍无钟点，乙图维持待查，不得用维修单口径推定。"
+  },
+  "calibers": [
+    {
+      "eventKey": "O241:2026-12-05:field-stop-ring",
+      "night": "2026-12-05",
+      "oldStopMm": 28.6,
+      "newStopMm": 27,
+      "oldFieldDeg": 1.8206,
+      "newFieldDeg": 1.7187
+    }
+  ],
+  "vouchers": [
+    {
+      "code": "PZ-20261203-C",
+      "title": "昴团普查·前一夜样片（丙）",
+      "observedAt": "2026-12-03T21:10:00+08:00",
+      "mirror": {
+        "aperture": 120,
+        "focal": 900,
+        "barlow": 1
+      },
+      "targetDeg": 1.45,
+      "originalSignature": {
+        "voucherNo": "PZ-20261203-C",
+        "signer": "复核员 林砚",
+        "at": "2026-12-03T23:20:00+08:00",
+        "conclusion": "目标居中、视场有余，倍率出瞳眼距均达标，同意归档为星团普查样片。"
+      },
+      "review": {
+        "voucherId": "V-PZ-20261203-C",
+        "code": "PZ-20261203-C",
+        "eyepieceId": "O241",
+        "observedAt": "2026-12-03T21:10:00+08:00",
+        "targetDeg": 1.45,
+        "underOld": {
+          "fits": true,
+          "fieldDeg": 1.8205793534107733,
+          "magnification": 37.5,
+          "pupil": 3.2,
+          "reliefOk": true,
+          "reasons": [],
+          "stopMm": 28.6,
+          "detail": "37.5× · 出瞳 3.20 mm · 真视场 1.821°（光阑 φ28.6）"
+        },
+        "underNew": {
+          "fits": true,
+          "fieldDeg": 1.7187444872893618,
+          "magnification": 37.5,
+          "pupil": 3.2,
+          "reliefOk": true,
+          "reasons": [],
+          "stopMm": 27,
+          "detail": "37.5× · 出瞳 3.20 mm · 真视场 1.719°（光阑 φ27.0）"
+        },
+        "basis": {
+          "mode": "before-night",
+          "caliberId": "old",
+          "stopMm": 28.6,
+          "detail": "观测在换件夜（2026-12-05）窗口开始之前，日期上确定使用旧圈。"
+        },
+        "resolved": {
+          "fits": true,
+          "fieldDeg": 1.8205793534107733,
+          "magnification": 37.5,
+          "pupil": 3.2,
+          "reliefOk": true,
+          "reasons": [],
+          "stopMm": 28.6,
+          "detail": "37.5× · 出瞳 3.20 mm · 真视场 1.821°（光阑 φ28.6）"
+        },
+        "classification": "safe-both",
+        "decision": "accept-now",
+        "recomputedAt": "2026-12-06T08:30:00+08:00",
+        "recomputeReason": "建案首次复核：按每张凭证当时的主镜与目标重算",
+        "signatureKept": true
+      }
+    },
+    {
+      "code": "PZ-20261205-A",
+      "title": "昴星团外缘·全景草图（甲）",
+      "observedAt": "2026-12-05T20:35:00+08:00",
+      "mirror": {
+        "aperture": 120,
+        "focal": 900,
+        "barlow": 1
+      },
+      "targetDeg": 1.6,
+      "originalSignature": {
+        "voucherNo": "PZ-20261205-A",
+        "signer": "复核员 林砚",
+        "at": "2026-12-05T23:52:00+08:00",
+        "conclusion": "甲图完整包住昴团外缘并预留边缘，全部条件达标，同意收作星团全景样张。"
+      },
+      "review": {
+        "voucherId": "V-PZ-20261205-A",
+        "code": "PZ-20261205-A",
+        "eyepieceId": "O241",
+        "observedAt": "2026-12-05T20:35:00+08:00",
+        "targetDeg": 1.6,
+        "underOld": {
+          "fits": true,
+          "fieldDeg": 1.8205793534107733,
+          "magnification": 37.5,
+          "pupil": 3.2,
+          "reliefOk": true,
+          "reasons": [],
+          "stopMm": 28.6,
+          "detail": "37.5× · 出瞳 3.20 mm · 真视场 1.821°（光阑 φ28.6）"
+        },
+        "underNew": {
+          "fits": true,
+          "fieldDeg": 1.7187444872893618,
+          "magnification": 37.5,
+          "pupil": 3.2,
+          "reliefOk": true,
+          "reasons": [],
+          "stopMm": 27,
+          "detail": "37.5× · 出瞳 3.20 mm · 真视场 1.719°（光阑 φ27.0）"
+        },
+        "basis": {
+          "mode": "night-ambiguous",
+          "detail": "换件只登记到夜（2026-12-05），观测 2026-12-05 20:35 落在当夜窗口内，与换件钟点的先后未知。"
+        },
+        "resolved": null,
+        "classification": "safe-both",
+        "decision": "accept-now",
+        "recomputedAt": "2026-12-06T08:30:00+08:00",
+        "recomputeReason": "建案首次复核：按每张凭证当时的主镜与目标重算",
+        "signatureKept": true
+      }
+    },
+    {
+      "code": "PZ-20261205-B",
+      "title": "双团同框·全景草图（乙）",
+      "observedAt": "2026-12-05T22:50:00+08:00",
+      "mirror": {
+        "aperture": 120,
+        "focal": 900,
+        "barlow": 1
+      },
+      "targetDeg": 1.78,
+      "originalSignature": {
+        "voucherNo": "PZ-20261205-B",
+        "signer": "复核员 林砚",
+        "at": "2026-12-05T23:58:00+08:00",
+        "conclusion": "乙图双团同框、构图完整，现场目检无切边，同意收作星团全景样张。"
+      },
+      "review": {
+        "voucherId": "V-PZ-20261205-B",
+        "code": "PZ-20261205-B",
+        "eyepieceId": "O241",
+        "observedAt": "2026-12-05T22:50:00+08:00",
+        "targetDeg": 1.78,
+        "underOld": {
+          "fits": true,
+          "fieldDeg": 1.8205793534107733,
+          "magnification": 37.5,
+          "pupil": 3.2,
+          "reliefOk": true,
+          "reasons": [],
+          "stopMm": 28.6,
+          "detail": "37.5× · 出瞳 3.20 mm · 真视场 1.821°（光阑 φ28.6）"
+        },
+        "underNew": {
+          "fits": false,
+          "fieldDeg": 1.7187444872893618,
+          "magnification": 37.5,
+          "pupil": 3.2,
+          "reliefOk": true,
+          "reasons": [
+            "目标出画"
+          ],
+          "stopMm": 27,
+          "detail": "37.5× · 出瞳 3.20 mm · 真视场 1.719°（光阑 φ27.0）"
+        },
+        "basis": {
+          "mode": "night-ambiguous",
+          "detail": "换件只登记到夜（2026-12-05），观测 2026-12-05 22:50 落在当夜窗口内，与换件钟点的先后未知。"
+        },
+        "resolved": null,
+        "classification": "old-only",
+        "decision": "hold-for-notebook",
+        "recomputedAt": "2026-12-06T08:30:00+08:00",
+        "recomputeReason": "建案首次复核：按每张凭证当时的主镜与目标重算",
+        "signatureKept": true
+      }
+    }
+  ],
+  "auditLog": [
+    {
+      "at": "2026-12-06T08:30:00+08:00",
+      "action": "case-created",
+      "detail": "建案 XZ-56-PANO-STOP-20261205：3 张凭证、1 条换件事件、2 份维修记录。"
+    }
+  ],
+  "guarantees": [
+    "原签字结论与签发时间不被复核流程改写（VoucherReview.signatureKept 恒为 true）。",
+    "换件事件以 目镜+观测夜+部件 为幂等键，重试登记只命中同一事件，不重复登记换件。",
+    "补准换件时刻只重算口径归属发生变化的受影响凭证，其余凭证保留原复核对象与时间戳。"
+  ]
+}
